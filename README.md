@@ -1,6 +1,6 @@
 # Playwright C# QE Portfolio
 
-[![Playwright C# CI](https://github.com/medetabdi1/playwright-csharp-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/medetabdi1/playwright-csharp-portfolio/actions/workflows/ci.yml)
+[![Playwright C# CI](https://github.com/medetabdi1/-playwright-csharp-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/medetabdi1/-playwright-csharp-portfolio/actions/workflows/ci.yml)
 
 **Author:** [Medet Abdi](https://linkedin.com/in/medet-abdi1/) — Senior SDET | QA Automation Lead
 
@@ -52,8 +52,8 @@ playwright-csharp-portfolio/
 ## Quick start
 
 ```bash
-git clone https://github.com/medetabdi1/playwright-csharp-portfolio.git
-cd playwright-csharp-portfolio
+git clone https://github.com/medetabdi1/-playwright-csharp-portfolio.git
+cd -playwright-csharp-portfolio
 
 dotnet restore
 dotnet build
