@@ -1,0 +1,10 @@
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+playwright-report/
+test-results/
+*.trx
+.DS_Store

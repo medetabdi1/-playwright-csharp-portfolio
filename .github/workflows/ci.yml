@@ -1,0 +1,38 @@
+name: Playwright C# CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore PlaywrightCSharpPortfolio.sln
+
+      - name: Build
+        run: dotnet build PlaywrightCSharpPortfolio.sln --configuration Release --no-restore
+
+      - name: Install Playwright browsers
+        run: |
+          cd PlaywrightCSharpPortfolio.Tests/bin/Release/net8.0
+          if command -v pwsh >/dev/null 2>&1; then
+            pwsh playwright.ps1 install --with-deps chromium
+          else
+            node .playwright/package/cli.js install chromium
+          fi
+
+      - name: Run tests
+        run: dotnet test PlaywrightCSharpPortfolio.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
